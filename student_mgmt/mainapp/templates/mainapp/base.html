@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}StudentMgmt{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}">StudentMgmt</a>
+    <div class="d-flex">
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="btn btn-outline-light me-2">Profile</a>
+        <a href="{% url 'logout' %}" class="btn btn-outline-light">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-outline-light me-2">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-outline-light">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<div class="container mt-4">
+  {% if messages %}{% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

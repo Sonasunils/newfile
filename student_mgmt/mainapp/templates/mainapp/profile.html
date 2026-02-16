@@ -1,0 +1,11 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<h2>Profile</h2>
+<img src="{{ request.user.profile.photo.url }}" alt="photo" class="img-thumbnail mb-2" width="120">
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <h4>Profile</h4>{{ pform.as_p }}
+  <h4>Student</h4>{{ sform.as_p }}
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+{% endblock %}

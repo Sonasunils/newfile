@@ -1,0 +1,11 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<h1>Welcome{% if user.is_authenticated %}, {{ user.username }}{% endif %}</h1>
+<p>Visits this session: {{ visits }}</p>
+<p>Last visit cookie: {{ last }}</p>
+<hr>
+<h4>Available Courses</h4>
+<ul>
+  {% for c in courses %}<li>{{ c.name }} - {{ c.description }}</li>{% empty %}<li>No courses yet</li>{% endfor %}
+</ul>
+{% endblock %}
